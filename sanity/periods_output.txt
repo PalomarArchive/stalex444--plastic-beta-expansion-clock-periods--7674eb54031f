@@ -1,0 +1,3 @@
+m = 2..150: least return time of 1/m equals ord_m(rho) in 149 of 149 cases
+first values: [(2, 7), (3, 13), (4, 14), (5, 24), (6, 91), (7, 48), (8, 28), (9, 39), (10, 168), (11, 120), (12, 182)]
+3/4: return time 28 ; clock time for 4: 14 ; T^14(3/4) = 3/4 + 1 rho + -1 rho^2 = 0.31984029099805326591

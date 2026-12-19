@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+# Review status: self-assessed by the author. New entry. Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+
+project:
+  name: "The return time of 1/m under the beta-transformation of the plastic number is the order of the plastic number modulo m, for every m >= 2"
+  description: >-
+    Three compared statements. Let rho be the real root of x^3 = x + 1, the
+    plastic number and the smallest Pisot number, and let T x = rho x -
+    floor(rho x) be its beta-transformation (Renyi 1957, Parry 1960), written
+    in Lean with Int.fract. Say that k > 0 is a clock time for m when
+    rho^k = 1 (mod m Z[rho]), that is rho^k = 1 + m (a + b rho + c rho^2)
+    for some integers a, b, c; the least clock time is the order of rho in
+    the unit group of Z[rho]/mZ[rho]. (1) For every integer m >= 2, the
+    least k > 0 with T^k(1/m) = 1/m equals the least clock time for m.
+    (2) For every m >= 2, every clock time k for m is a return time:
+    T^k(1/m) = 1/m. (3) Non-vacuity: a real rho > 1 with rho^3 = rho + 1
+    exists. The converse of (2), that every return time is a clock time, is
+    the standard half (the algebra of relation (2.1) of Adamczewski,
+    Frougny, Siegel and Steiner; Vaz and Martins Rodrigues state the
+    matching divisibility of periods for their family of Pisot units); it
+    is proved in the repository and not compared, and with it the return
+    times of 1/m are exactly the clock times (proved, not compared). The
+    first values are 7, 13, 14, 24, 91, 48 for m = 2, ..., 7. The proof for
+    m >= 61 runs the orbit backwards from a clock time k: the discrepancy
+    between T^(k-j)(1/m) and rho^(-j)/m lies in Z[rho]; its complex
+    conjugate is bounded because in the digits of an orbit of T a digit 1
+    is followed by at least four digits 0 (the expansion of 1 is 10001); the
+    integrality of the field norm then confines a nonzero discrepancy to a
+    window that a digit 1 or five digits 0 would leave. The cases
+    m = 2, ..., 60 are kernel-checked certificates (decide +kernel; no
+    native_decide). The statement is for the numerator 1 only. It does not
+    extend to every numerator: 3/4 returns after 28 steps while the clock
+    time for 4 is 14 (the least clock time for 4). That every 1/m returns
+    at all was known (every rational below gamma(rho) = 0.66666666608... has a
+    purely periodic expansion); the entry gives the length of the period.
+    For quadratic Pisot units the period of a rational is the period of a
+    linear recurrence modulo its denominator (Qu, Rao and Yang 2005;
+    Schmidt 1980 studied the period length for beta^2 = n beta + 1). For
+    cubic units the nearest published equality found is Proposition 2.4 of
+    Vaz and Martins Rodrigues (2012): for the tribonacci number, every
+    numerator, rationals "in a neighborhood of zero". The plastic number is
+    outside the family of their propositions, though inside the wider class
+    their examples reach.
+  authors:
+    - "Stephanie Alexander"
+  license: "MIT"
+  responsible_maintainers:
+    - "Stephanie Alexander"
+
+classification:
+  # MSC2020: 11K16 (normal numbers, radix expansions, Pisot numbers, Salem
+  # numbers), 11A63 (radix representation; digital problems), 11R06
+  # (PV-numbers and generalizations), 37E05 (dynamical systems involving
+  # maps of the interval). arXiv: math.NT, math.DS.
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K16", "11A63", "11R06", "37E05"]
+
+sources:
+  - title: "Return times of 1/m under the beta-transformation of the plastic number"
+    authors:
+      - "Stephanie Alexander"
+    type: "original-proof"
+    location: "README.md sections 1-4; Challenge.lean and Solution.lean"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      The three compared statements are first presented in this
+      development, as far as the author's prior-art check reaches: the equality of the least return time of 1/m with the
+      order of rho modulo m for every m >= 2 (statement 1), and that every
+      clock time is a return time (statement 2); statement 3 is
+      non-vacuity. The converse of statement 2 is the standard half (see
+      the Adamczewski-Frougny-Siegel-Steiner and Vaz-Martins Rodrigues
+      notes); it is proved in PlasticClock.Basic
+      (period_forces_congruence) and is not compared. The entry does not
+      answer the question of Vaz and Martins Rodrigues whether the period
+      of a rational depends only on its denominator: for rho it does not
+      (3/4, README sections 1 and 3).
+  - title: "Periodicity of beta-expansions for certain Pisot units"
+    authors:
+      - "Sandra Vaz"
+      - "Pedro Martins Rodrigues"
+    id: "ESAIM: Proceedings 36 (2012), 48-60; DOI 10.1051/proc/201236005"
+    type: "paper"
+    location: "Section 2, Section 2.1 and Proposition 2.4"
+    relationship: "background"
+    note: >-
+      For Pisot units with minimal polynomial x^d - k_1 x^(d-1) - ... - k_d,
+      k_1 >= ... >= k_d = 1, they compare the period of a rational's
+      beta-expansion with the period of its linear expansion (for 1/q, the
+      order of beta modulo q), show that the latter divides the former, and
+      ask in which cases the period depends only on the denominator.
+      Proposition 2.4 proves equality for the tribonacci number, for every
+      numerator, on rationals "in a neighborhood of zero" (their words);
+      they report computations suggesting it for all rationals and say the
+      problem remains unsolved. They give a failure of equality for
+      beta^5 = beta^4 + beta^3 + 1 at 1/2, a polynomial that also breaks
+      the ordering of their family, and remark that such failures are
+      frequent when a coefficient is zero. rho, with (k_1, k_2, k_3) =
+      (0, 1, 1), is outside the family of their propositions but inside
+      that wider class, and shows that kind of failure at 3/4. The compared statements are for a different base and
+      the numerator 1 only, for every m >= 2 with no restriction to a
+      neighbourhood of zero. The paper's text was read in an extraction
+      that dropped some words.
+  - title: "Periods of beta-expansions and linear recurrent sequences"
+    authors:
+      - "Yan-Hui Qu"
+      - "Hui Rao"
+      - "Ya-Min Yang"
+    id: "Acta Arithmetica 120 (2005), 27-37; DOI 10.4064/aa120-1-2"
+    type: "paper"
+    location: "Theorems 1.1 and 1.2; Lemmas 2.2 and 2.3"
+    relationship: "background"
+    note: >-
+      The quadratic precedent: for a quadratic Pisot unit beta, the period
+      of a rational's beta-expansion equals the period of a linear
+      recurrent sequence modulo its denominator, through a tiling of the
+      plane. The cubic analogues of their Lemma 2.3 and Theorem 1.2 fail
+      for rho at 3/4 (README section 3), so the compared statements are not
+      the cubic case of their theorem; they are for the numerator 1 only.
+  - title: "On periodic expansions of Pisot numbers and Salem numbers"
+    authors:
+      - "Klaus Schmidt"
+    id: "Bulletin of the London Mathematical Society 12 (1980), 269-278; DOI 10.1112/blms/12.4.269"
+    type: "paper"
+    location: "the periodicity theorem for Q(beta) and the quadratic period lengths, as reported by Qu, Rao and Yang (their Theorem A and introduction)"
+    relationship: "background"
+    note: >-
+      For a Pisot number beta every element of Q(beta) in [0, 1) has an
+      eventually periodic beta-expansion; for beta^2 = n beta + 1 Schmidt
+      studied the period length. Known here through Qu, Rao and Yang's
+      account; the paper itself was not read.
+  - title: "Rational numbers with purely periodic beta-expansion"
+    authors:
+      - "Boris Adamczewski"
+      - "Christiane Frougny"
+      - "Anne Siegel"
+      - "Wolfgang Steiner"
+    id: "Bulletin of the London Mathematical Society 42 (2010), 538-552; DOI 10.1112/blms/bdq019; arXiv:0907.0206"
+    type: "paper"
+    location: "relation (2.1); Sections 3 and 4"
+    relationship: "background"
+    note: >-
+      The setting: which rationals have purely periodic beta-expansions,
+      with the smallest Pisot number as their main example (they record
+      gamma(rho) = 0.666666666086..., due to Akiyama and Scheicher, and
+      prove it irrational). Since every rational below gamma(rho) has a
+      purely periodic expansion, every 1/m with m >= 2 was already known to
+      return; the entry adds the length of the period. Their relation (2.1) is the algebra behind the
+      standard half, return time implies clock time, which is proved in
+      the repository and not compared.
+  - title: "Purely periodic beta-expansions with Pisot unit base"
+    authors:
+      - "Shunji Ito"
+      - "Hui Rao"
+    id: "Proceedings of the American Mathematical Society 133 (2005), 953-964; DOI 10.1090/S0002-9939-04-07794-9"
+    type: "paper"
+    location: "the characterization of purely periodic points, as quoted in Adamczewski, Frougny, Siegel and Steiner, Section 4"
+    relationship: "background"
+    note: >-
+      Characterizes the purely periodic points of the beta-transformation
+      for every Pisot unit through the natural extension and the Rauzy
+      fractal. Known here through the quotation in Adamczewski, Frougny,
+      Siegel and Steiner; the paper itself was not read.
+  - title: "Simultaneous adelic comparison and arithmetic tensor geometry"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/b114a055eff859a44125453ac48797b1e16702db/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026"
+    type: "other"
+    location: "introduction"
+    relationship: "background"
+    note: >-
+      Unrefereed preprint (14 December 2026). Motivation only: it compares
+      the places of a number field simultaneously, and the proof here also
+      combines places of Q(rho): the real place (the tick T), the complex
+      place (the conjugate bound) and the finite rings Z[rho]/m. The
+      analogy is not a theorem of the entry and nothing in the proof uses
+      the paper.
+
+status:
+  scope: >-
+    Formalized: three compared theorems,
+    PlasticClock.return_time_eq_clock_order,
+    PlasticClock.clock_time_is_return_time and PlasticClock.exists_plastic,
+    hypotheses inline and no definition carried by the Challenge. Proved in
+    the repository, not compared: the standard half, every return time of a
+    reduced a/m is a clock time (PlasticClock.period_forces_congruence);
+    the exact equality of the sets of return times and clock times for
+    every m >= 2 (PlasticClock.returns_iff_clock_time_aux); the least
+    return times for m = 2, ..., 60 as a table
+    (PlasticClock.clock_match_table); and two controls showing that the
+    hypotheses rho^3 = rho + 1 and m >= 2 are used
+    (PlasticClock.control_cubic_needed, PlasticClock.control_m_one).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (Fable/Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted proof drafting and error-loop iteration against lake
+        build under the author's direction. Claude wrote the Lean modules,
+        re-derived the constants of the argument for the kernel, generated
+        the certificates for m <= 60, and assembled the Challenge and
+        Solution. The proof module PlasticClock.Basic was first built
+        against Lean 4.31.0 and Mathlib fabf563a and then ported to this
+        pin; the port added the module header, changed the namespace,
+        replaced push_neg by push Not, Set.mem_setOf_eq by
+        Set.mem_ofPred_eq and one haveI by have, dropped one unused simp
+        argument, and corrected two comments. No statement changed. Every compared declaration was
+        axiom-audited.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statements fixed first. The shape of the argument for large m (a
+        backward discrepancy, a conjugate bound from the digit spacing, a
+        norm window) was first given by OpenAI ChatGPT in a chat with the
+        author, pasted into the working folder, for m >= 12 with other constants; the constants and the
+        cut-over m = 61 used here were re-derived for the kernel.
+    - method: "agent"
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        Supplied, in a chat with the author, the written shape of the
+        argument for large m (a backward discrepancy, a conjugate bound
+        from the digit spacing, a norm window), for m >= 12 with other
+        constants. No Lean code.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "n/a"
+      prompting_notes: >-
+        Reply pasted by the author into the working folder.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Author-directed target selection, statement design and framing;
+        acceptance by the author.
+
+fidelity:
+  divergences: >-
+    (a) THE CONGRUENCE. rho^k = 1 (mod m Z[rho]) is written with explicit
+    integer coordinates in the basis 1, rho, rho^2, which is a Z-basis of
+    Z[rho]; no ring Z[rho]/mZ[rho] is built, and the order of rho is the
+    least clock time, not Mathlib's orderOf. (b) THE TICK. T is
+    x -> Int.fract (rho x), applied to 1/m as a real number; the
+    hypotheses rho^3 = rho + 1 and 1 < rho determine rho (1 < rho is
+    implied by the first for a real rho and is kept for readability).
+    (c) NUMERATOR 1. The compared statements concern 1/m only; the
+    standard half (return time implies clock time) is proved for every
+    reduced a/m and is not compared.
+  notes: >-
+    The least return times for m = 2, ..., 60 are certificates checked by
+    decide +kernel (one table of 59 pairs, each checked by stepping the
+    orbit with integer interval bounds for rho and by stepping rho^k
+    modulo m). An independent numerical check outside Lean, sanity/periods.py,
+    reproduces the equality for m = 2, ..., 150 with exact rational
+    coordinates (sanity/periods_output.txt).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by the author. The prior-art check behind the sources
+    above was made in AI-assisted (Claude) sessions under the author's
+    direction and checked by separate claim-audit passes; that is the
+    author's own checking, not a distinct review. BUILD.txt records the
+    exact technical verification performed. No independent human peer
+    review or endorsement is implied.
+
+alignment:
+  namespace: "PlasticClock"
+  statements:
+    - source: "this work: the least return time of 1/m equals the order of rho modulo m"
+      lean: "PlasticClock.return_time_eq_clock_order"
+      module: "Solution"
+      status: "proved"
+      note: "For every m >= 2; both least elements exist and are equal."
+    - source: "this work: every clock time is a return time"
+      lean: "PlasticClock.clock_time_is_return_time"
+      module: "Solution"
+      status: "proved"
+      note: "For every m >= 2 and k > 0 with rho^k = 1 (mod m Z[rho]), T^k(1/m) = 1/m."
+    - source: "this work: non-vacuity of the hypotheses"
+      lean: "PlasticClock.exists_plastic"
+      module: "Solution"
+      status: "proved"
+      note: "A real rho > 1 with rho^3 = rho + 1 exists."
+
+acknowledgements: >-
+  Built on Mathlib and the Lean 4 toolchain. The development used Anthropic
+  Claude in Claude Code under the author's direction; the shape of the
+  argument for large m came from OpenAI ChatGPT.

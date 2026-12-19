@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlasticClock.return_time_eq_clock_order",
+    "PlasticClock.clock_time_is_return_time",
+    "PlasticClock.exists_plastic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
