@@ -55,14 +55,12 @@ classification:
   # MSC2020: 11K16 (normal numbers, radix expansions, Pisot numbers, Salem
   # numbers), 11A63 (radix representation; digital problems), 11R06
   # (PV-numbers and generalizations), 37E05 (dynamical systems involving
-  # maps of the interval). arXiv: math.NT, math.DS. physics.hist-ph /
-  # 00A79 because the narrative states the physical application: the Scope
-  # section of the README identifies physical time with this arithmetic,
-  # and states that as an identification of the author's framework, not as
-  # a theorem. No compared statement is a physical claim.
-  arxiv: ["math.NT", "math.DS", "physics.hist-ph"]
-  msc2020: ["11K16", "11A63", "11R06", "37E05", "00A79"]
-
+  # maps of the interval). arXiv: math.NT, math.DS. The README's Scope
+  # section states the author's physical reading as an identification of
+  # the author's framework, not as a theorem; the classification is the
+  # mathematics of the compared statements.
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K16", "11A63", "11R06", "37E05"]
 sources:
   - title: "Return times of 1/m under the beta-transformation of the plastic number"
     authors:
